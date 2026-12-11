@@ -73,7 +73,8 @@
   function startTimer() {
     clearInterval(timerInterval);
     timerInterval = setInterval(() => {
-      secondsRemaining -= 1;
+      // Recalculate from the clock; background tabs can throttle intervals.
+      secondsRemaining = Math.max(0, QUIZ_SECONDS - Math.floor((Date.now() - startedAt) / 1000));
       timerDisplay.textContent = formatTime(secondsRemaining);
       if (secondsRemaining <= 60) timerDisplay.classList.add("timer-warning");
       if (secondsRemaining <= 0) {
@@ -143,7 +144,7 @@
     document.getElementById("time-spent").textContent = formatTime(elapsed);
     resultsPanel.hidden = false;
     form.hidden = true;
-    resultsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    resultsPanel.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
   }
 
   // Form changes update progress without reloading the page.

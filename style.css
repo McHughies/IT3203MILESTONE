@@ -56,3 +56,42 @@
 .review-item p{margin:5px 0;font-size:.9rem}
 @media(max-width:780px){.quiz-layout{grid-template-columns:1fr}.quiz-status{position:static;grid-template-columns:1fr 1fr}.quiz-hint{grid-column:1/-1}}
 @media(max-width:570px){.quiz-status{grid-template-columns:1fr}.quiz-hint{grid-column:auto}.question-card{padding:19px}.result-summary{grid-template-columns:1fr}.results-panel{padding:21px}}
+
+/* Milestone 3: fluid layout, touch targets, and keyboard accessibility. */
+.shell { width: min(1120px, calc(100% - 42px)); }
+.hero-grid > *, .two-column > *, .quiz-layout > * { min-width: 0; }
+.main-nav a, .button-link, .quiz-submit, .quiz-reset { min-height: 44px; display: inline-flex; align-items: center; }
+.answer-list label { min-height: 48px; }
+.answer-list input { width: 20px; height: 20px; }
+.question-card input[type="text"] { min-height: 48px; font-size: 16px; }
+:focus-visible { outline: 3px solid #bd623e; outline-offset: 3px; }
+.table-wrap { max-width: 100%; }
+.resource-list, .answer-review, .meta-list dd { overflow-wrap: anywhere; }
+.result-summary .status-label { color: #52637b; }
+/* Tablet: stack main content while retaining two-column card grids. */
+@media (max-width: 780px) {
+  .header-inner { gap: 12px; }
+  .main-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .main-nav a { justify-content: center; text-align: center; }
+  .quiz-status { position: static; }
+}
+/* Phone: compact navigation, readable one-column content and full-width actions. */
+@media (max-width: 570px) {
+  .shell { width: calc(100% - 28px); }
+  .main-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+  .main-nav a { font-size: .9rem; background: #1b354d; }
+  .page-intro { padding: 30px 0 24px; }
+  h1 { font-size: clamp(2rem, 9vw, 2.8rem); }
+  .lede { font-size: 1rem; }
+  .card, .concept, .side-note, .callout, .illustration { padding: 18px; }
+  .quiz-actions { flex-direction: column; }
+  .quiz-actions button, #retake { width: 100%; justify-content: center; }
+  .footer-inner { flex-direction: column; gap: 8px; }
+  .meta-list { grid-template-columns: 1fr; gap: 3px; }
+  .meta-list dd { margin-bottom: 8px; }
+}
+/* Honor the visitor's reduced-motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
